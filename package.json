@@ -1,0 +1,10 @@
+{
+  "name": "postal-parabens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Postal de parabéns que várias pessoas podem assinar, alojado no Netlify",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

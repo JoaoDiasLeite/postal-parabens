@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postal de Parabéns</title>
+<meta name="description" content="Um postal de parabéns que todos podem assinar.">
+<meta property="og:title" content="Postal de Parabéns">
+<meta property="og:description" content="Deixa a tua assinatura e uma mensagem no postal de parabéns.">
+<meta name="theme-color" content="#EFE4D2">
+<link rel="icon" href="/cavalo-aguarela.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #EFE4D2;
+    --papel: #FDFAF4;
+    --papel-2: #FFFDF9;
+    --areia: #F1E6D3;
+    --bege: #E4D3B7;
+    --linha: #DCC8A8;
+    --tan: #C6A57A;
+    --dourado: #B8925F;
+    --caramelo: #A8774A;
+    --castanho: #7A4E2D;
+    --castanho-2: #5E3A20;
+    --escuro: #3A2517;
+    --kraft: #C8A57B;
+    --kraft-2: #B48E62;
+    --sombra: 0 30px 70px -38px rgba(58, 37, 23, .55), 0 2px 8px rgba(58, 37, 23, .06);
+    --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Nunito Sans", system-ui, sans-serif;
+    color: var(--escuro);
+    background:
+      var(--grao),
+      radial-gradient(1100px 700px at 50% -10%, #F8F2E8 0%, transparent 65%),
+      radial-gradient(800px 600px at 100% 100%, #E6D4B8 0%, transparent 60%),
+      var(--fundo);
+    min-height: 100vh;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--castanho); }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 32px 18px 120px; }
+  .estreita { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+  /* ---------- papel ---------- */
+  .papel {
+    position: relative;
+    background: var(--grao), var(--papel);
+    border-radius: 6px;
+    box-shadow: var(--sombra);
+    padding: clamp(26px, 5vw, 56px);
+  }
+  .papel.moldura::before, .papel.moldura::after {
+    content: ""; position: absolute; pointer-events: none; border: 1px solid var(--tan); opacity: .75;
+  }
+  .papel.moldura::before { inset: 12px; }
+  .papel.moldura::after { inset: 17px; opacity: .4; }
+  .papel + .papel { margin-top: 26px; }
+
+  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; color: var(--escuro); margin: 0; line-height: 1.08; font-weight: 600; }
+  h2 { font-size: clamp(1.8rem, 4.6vw, 2.4rem); }
+  h3 { font-size: 1.35rem; }
+  .script { font-family: "Pinyon Script", cursive; font-weight: 400; color: var(--caramelo); line-height: 1; }
+  .pre { font-size: .74rem; letter-spacing: .32em; text-transform: uppercase; color: var(--dourado); font-weight: 700; }
+  .serifa { font-family: "Cormorant Garamond", Georgia, serif; }
+  .italico { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.32rem; color: var(--castanho-2); line-height: 1.45; }
+  .mao { font-family: "Caveat", cursive; }
+  .suave { color: #8A6B50; }
+  .centro { text-align: center; }
+  .titulo-seccao { text-align: center; margin-bottom: 8px; }
+  .titulo-seccao .script { font-size: clamp(2.4rem, 7vw, 3.2rem); display: block; margin-bottom: -4px; }
+
+  .divisor { display: flex; align-items: center; gap: 14px; justify-content: center; color: var(--dourado); margin: 22px auto; max-width: 360px; font-size: .9rem; }
+  .divisor::before, .divisor::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--tan), transparent); }
+
+  /* ---------- capa (frente do postal) ---------- */
+  .capa { text-align: center; position: relative; }
+  .capa .titulo { font-family: "Pinyon Script", cursive; color: var(--escuro); font-size: clamp(3.6rem, 12vw, 5.6rem); line-height: .95; position: relative; z-index: 2; }
+  .capa .nome { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(1.35rem, 4.6vw, 2rem); letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; margin-top: 4px; color: var(--castanho-2); position: relative; z-index: 2; }
+  .ilustracao { position: relative; width: min(400px, 82vw); aspect-ratio: 9 / 10; margin: 4px auto 0; }
+  .ilustracao .pintura { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ilustracao .pintura.mascara {
+    -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 46%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 46% 48% at 50% 46%, #000 55%, transparent 100%);
+  }
+  .ilustracao .flores { position: absolute; left: -6%; right: -6%; bottom: -3%; width: 112%; height: auto; }
+  .brilhos { position: absolute; inset: 0; pointer-events: none; }
+  .brilhos img { position: absolute; height: auto; }
+  .capa .idade { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.35rem; color: var(--castanho); }
+  .capa .idade::before, .capa .idade::after { content: ""; width: 46px; height: 1px; background: var(--tan); }
+  .capa .mensagem { max-width: 520px; margin: 12px auto 0; white-space: pre-line; }
+  .capa .de { margin-top: 8px; font-family: "Caveat", cursive; font-size: 1.7rem; color: var(--castanho); }
+
+  /* ---------- formulários ---------- */
+  label { display: block; font-weight: 700; font-size: .9rem; margin: 18px 0 7px; color: var(--escuro); letter-spacing: .01em; }
+  label small { font-weight: 400; color: #8A6B50; }
+  input[type=text], input[type=email], input[type=number], textarea {
+    width: 100%; font: inherit; color: var(--escuro);
+    background: var(--papel-2); border: 1px solid var(--linha); border-radius: 10px;
+    padding: 12px 14px; outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  textarea.carta {
+    font-family: "Caveat", cursive; font-size: 1.55rem; line-height: 34px; padding: 4px 14px; min-height: 140px;
+    background: repeating-linear-gradient(180deg, transparent 0 33px, #E8D9C0 33px 34px), var(--papel-2);
+    background-attachment: local;
+  }
+  input:focus, textarea:focus { border-color: var(--tan); box-shadow: 0 0 0 4px rgba(198,165,122,.22); }
+  .linha-2 { display: grid; grid-template-columns: 1fr 120px; gap: 12px; }
+  .contador { text-align: right; font-size: .78rem; color: #9A7B5E; margin-top: 4px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; letter-spacing: .02em;
+    border-radius: 999px; padding: 12px 22px; border: 1px solid var(--castanho);
+    background: var(--castanho); color: #FBF3E6; transition: background .15s, transform .1s;
+  }
+  .btn:hover { background: var(--castanho-2); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn.sec { background: transparent; color: var(--castanho); }
+  .btn.sec:hover { background: var(--areia); }
+  .btn.peq { padding: 8px 15px; font-size: .86rem; }
+  .btn.grande { padding: 15px 34px; font-size: 1.04rem; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .acoes.centro { justify-content: center; }
+
+  /* ---------- escolha de foto ---------- */
+  .fotos { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+  .foto-op {
+    position: relative; aspect-ratio: 3 / 4; border-radius: 999px 999px 8px 8px; overflow: hidden; cursor: pointer;
+    border: 2px solid transparent; padding: 0; background: linear-gradient(160deg, #E9D9BF, #C9A880);
+    outline: 1px solid var(--linha); outline-offset: 2px; transition: transform .15s;
+  }
+  .foto-op:hover { transform: translateY(-2px); }
+  .foto-op img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto-op[aria-pressed=true] { border-color: var(--papel); outline: 2px solid var(--castanho); }
+  .foto-op[aria-pressed=true]::after { content: "✓"; position: absolute; right: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--castanho); color: #fff; font-size: .8rem; display: grid; place-items: center; }
+  .foto-op.carregar-foto { display: grid; place-items: center; text-align: center; color: var(--castanho); font-weight: 700; font-size: .78rem; background: var(--papel-2); border: 1.5px dashed var(--tan); outline: none; }
+  .foto-op.carregar-foto span { display: block; font-size: 1.6rem; line-height: 1; font-weight: 400; }
+  @media (max-width: 600px) { .fotos { grid-template-columns: repeat(4, 1fr); } }
+
+  /* ---------- pad de assinatura ---------- */
+  .pad-caixa { position: relative; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel-2); overflow: hidden; }
+  .pad-caixa::after { content: ""; position: absolute; left: 7%; right: 7%; bottom: 36px; border-bottom: 1px solid var(--tan); pointer-events: none; }
+  .pad-caixa .x { position: absolute; left: 4%; bottom: 32px; color: var(--tan); font-size: 1.1rem; pointer-events: none; }
+  .pad-caixa .dica { position: absolute; inset: 0; display: grid; place-items: center; color: #BFA580; font-family: "Pinyon Script", cursive; font-size: 2rem; pointer-events: none; transition: opacity .2s; }
+  .pad-caixa.usado .dica { opacity: 0; }
+  canvas.pad { display: block; width: 100%; height: 200px; touch-action: none; cursor: crosshair; }
+  .pad-ferramentas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .cores { display: flex; gap: 8px; }
+  .cor { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--papel); box-shadow: 0 0 0 1px var(--linha); cursor: pointer; padding: 0; }
+  .cor[aria-pressed=true] { box-shadow: 0 0 0 2px var(--castanho); }
+
+  /* ---------- notas (assinaturas) ---------- */
+  .notas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 26px 20px; margin-top: 26px; }
+  .nota {
+    position: relative; margin: 0; background: var(--grao), #FFFCF6; border-radius: 3px;
+    padding: 26px 18px 14px; transform: rotate(var(--r, 0deg));
+    box-shadow: 0 1px 0 rgba(58,37,23,.04), 0 14px 26px -20px rgba(58,37,23,.55);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .nota::before {
+    content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px;
+    transform: translateX(-50%) rotate(var(--fita, -3deg)); background: rgba(205, 176, 136, .55);
+    box-shadow: 0 1px 2px rgba(58,37,23,.08);
+  }
+  .nota.nova { animation: entrar .6s ease both; }
+  .nota img { display: block; max-width: 100%; max-height: 90px; object-fit: contain; align-self: center; }
+  .nota blockquote { margin: 0; font-family: "Caveat", cursive; font-size: 1.45rem; line-height: 1.15; white-space: pre-line; overflow-wrap: anywhere; }
+  .nota figcaption { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1.08rem; color: var(--castanho); text-align: right; font-style: italic; }
+  .nota .apagar {
+    position: absolute; top: -12px; right: -10px; width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid var(--linha); background: var(--papel); color: var(--castanho); cursor: pointer; font-size: 1rem; line-height: 1; z-index: 2;
+  }
+  .nota .apagar:hover { background: #F4E1D6; color: #8B2E1A; }
+  .vazio { text-align: center; padding: 26px 10px; color: #8A6B50; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.2rem; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(10px) rotate(var(--r,0deg)); } to { opacity: 1; transform: rotate(var(--r,0deg)); } }
+
+  /* ---------- painel ---------- */
+  .link-caixa { display: flex; gap: 8px; align-items: stretch; margin-top: 6px; }
+  .link-caixa input { font-size: .86rem; padding: 10px 12px; }
+  .grupo { padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--bege); }
+  .aviso { background: #F5EADA; border: 1px solid var(--bege); border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+  .estado { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--castanho); font-size: .9rem; }
+  .estado .ponto { width: 9px; height: 9px; border-radius: 50%; background: #7A8B4E; }
+  .estado.fechado .ponto { background: var(--caramelo); }
+
+  /* ---------- envelope ---------- */
+  .cena { min-height: calc(100vh - 64px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; transition: opacity .6s; }
+  .cena.sair { opacity: 0; }
+  .envelope { position: relative; width: min(500px, 88vw); aspect-ratio: 1.5; perspective: 1400px; margin-top: 18vh; }
+  .env-fundo { position: absolute; inset: 0; border-radius: 8px; background: var(--grao), linear-gradient(180deg, #A9825A, #9A7550); }
+  .carta-env {
+    position: absolute; left: 5%; right: 5%; top: 6%; height: 90%; z-index: 2; border-radius: 4px;
+    background: var(--grao), var(--papel); box-shadow: 0 -6px 18px -10px rgba(58,37,23,.4);
+    display: flex; flex-direction: column; align-items: center; padding-top: 5%;
+    transform: translateY(0); transition: transform 1.1s cubic-bezier(.2,.75,.2,1) .55s;
+  }
+  .carta-env .script { font-size: clamp(2rem, 7.5vw, 3rem); color: var(--escuro); }
+  .carta-env .mini { position: relative; width: 46%; aspect-ratio: 9/10; margin-top: 2px; }
+  .carta-env .mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .env-frente {
+    position: absolute; inset: 0; z-index: 3; border-radius: 0 0 8px 8px;
+    background: var(--grao), linear-gradient(180deg, #D4B58E, #C7A57A);
+    clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-frente::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.18), transparent 40%), linear-gradient(200deg, rgba(58,37,23,.1), transparent 45%); clip-path: polygon(0 0, 50% 52%, 0 100%); }
+  .env-frente .para { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font-family: "Caveat", cursive; font-size: clamp(1.5rem, 5vw, 2rem); color: var(--castanho-2); }
+  .env-aba {
+    position: absolute; left: 0; right: 0; top: 0; height: 58%; z-index: 4; transform-origin: top center;
+    background: var(--grao), linear-gradient(180deg, #C29D71, #B8925F);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: transform .7s cubic-bezier(.4,.1,.3,1), z-index 0s .35s;
+    filter: drop-shadow(0 3px 2px rgba(58,37,23,.2));
+  }
+  .selo {
+    position: absolute; left: 50%; top: 58%; z-index: 5; width: 84px; height: 84px; transform: translate(-50%, -50%);
+    border: 0; border-radius: 50%; cursor: pointer; padding: 0;
+    background: radial-gradient(circle at 35% 30%, #9A5B36, #6A341B 60%, #4E2412);
+    color: #F1DBBC; font-family: "Pinyon Script", cursive; font-size: 2.5rem; line-height: 84px;
+    box-shadow: inset 0 0 0 6px rgba(0,0,0,.12), inset 0 0 0 8px rgba(255,220,180,.12), 0 8px 18px -6px rgba(58,37,23,.7);
+    transition: transform .35s, opacity .35s; animation: pulsar 2.4s ease-in-out infinite;
+  }
+  .selo::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 5px dotted rgba(106,52,27,.85); }
+  @keyframes pulsar { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.06); } }
+  .envelope.aberto .env-aba { transform: rotateX(180deg); z-index: 1; }
+  .envelope.aberto .carta-env { transform: translateY(-62%); }
+  .envelope.aberto .selo { opacity: 0; transform: translate(-50%, -50%) scale(.5); animation: none; pointer-events: none; }
+  .dica-abrir { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.25rem; color: var(--castanho); }
+
+  /* ---------- postal final ---------- */
+  .folha { max-width: 1040px; margin: 0 auto; }
+  .folha-grid { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 44px; align-items: start; }
+  .folha-mensagens .titulo-seccao { text-align: left; }
+  .folha-rodape { text-align: center; margin-top: 34px; }
+  .escondido { display: none !important; }
+  .revelar { animation: revelar .9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes revelar { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  .barra {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    background: rgba(251, 247, 240, .92); backdrop-filter: blur(8px);
+    border: 1px solid var(--bege); border-radius: 999px; padding: 8px; box-shadow: var(--sombra);
+    max-width: calc(100vw - 24px);
+  }
+
+  .toast {
+    position: fixed; left: 50%; top: 18px; transform: translate(-50%, -140%); z-index: 50;
+    background: var(--escuro); color: var(--papel); padding: 10px 18px; border-radius: 999px; font-weight: 600;
+    transition: transform .3s ease, opacity .3s ease, visibility .3s; box-shadow: var(--sombra);
+    max-width: calc(100vw - 32px); text-align: center; opacity: 0; visibility: hidden;
+  }
+  .toast.ver { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+  #confetes { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+  .carregar { min-height: 60vh; display: grid; place-items: center; color: var(--caramelo); font-family: "Pinyon Script", cursive; font-size: 2.4rem; }
+  .creditos { text-align: center; color: #A38767; font-size: .8rem; margin-top: 30px; }
+
+  @media (max-width: 820px) {
+    .folha-grid { grid-template-columns: 1fr; gap: 10px; }
+    .folha-mensagens .titulo-seccao { text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .linha-2 { grid-template-columns: 1fr 90px; }
+    .link-caixa { flex-direction: column; }
+    .ramo { width: 48px; }
+    .ramo.esq { left: 1%; } .ramo.dir { right: 1%; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  @media print {
+    body { background: #fff; }
+    .barra, .toast, #confetes, .cena, .nao-imprimir { display: none !important; }
+    .folha-wrap { display: block !important; }
+    .papel { box-shadow: none; }
+    .pagina { padding: 0; }
+    .nota { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="pagina" id="app"><div class="carregar">a preparar o postal…</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetes" aria-hidden="true"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script>
+(() => {
+  "use strict";
+
+  // ---------------- configuração ----------------
+  // Fotos de cavalos do Unsplash (licença Unsplash: uso livre, incluindo comercial).
+  const ILUSTRACAO = "/cavalo-aguarela.svg";
+  const FOTOS = {
+    p0: { local: "/cavalo.jpg", autor: "O cavalo" },
+    pi: { local: ILUSTRACAO, autor: "Ilustração em aguarela" },
+    p1: { img: "photo-1598974357801-cbca100e65d3", autor: "Pieter van Noorden" },
+    p2: { img: "photo-1630224166142-38de0d17dfda", autor: "Stefanie Poepken" },
+    p3: { img: "photo-1756835712877-b642b5aed793", autor: "Gábor Kárpáti" },
+    p4: { img: "photo-1685720035455-3982520f593d", autor: "Dante Janssens" },
+    p5: { img: "photo-1722775628820-f25f36706e20", autor: "Lindy Noordhoek" },
+  };
+  const CORES = [
+    { cor: "#2E1B0F", nome: "Tinta" },
+    { cor: "#7A4E2D", nome: "Castanho" },
+    { cor: "#A9784A", nome: "Caramelo" },
+    { cor: "#5B3A6B", nome: "Ameixa" },
+    { cor: "#2F4A3A", nome: "Musgo" },
+  ];
+  const RESERVA = "/cavalo-aguarela.svg";
+
+  // ---------------- utilitários ----------------
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const app = $("#app");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const desenhoValido = (d) => typeof d === "string" && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(d);
+
+  const urlUnsplash = (chave, w) => {
+    const f = FOTOS[chave] || FOTOS.p0;
+    return f.local || `https://images.unsplash.com/${f.img}?auto=format&fit=crop&w=${w}&q=80`;
+  };
+  // a ilustração já é pintada (fundo transparente e flores); as fotos levam o efeito de aguarela + flores
+  const htmlIlustracao = (src) => src === ILUSTRACAO
+    ? `<img class="pintura" src="${ILUSTRACAO}" alt="Ilustração em aguarela de um cavalo">`
+    : imgPintura(src) + flores();
+  const urlFoto = (p, w = 900) => (p.foto === "propria" ? `/api/postais/${p.id}/foto?v=${esc(p.fotoV || "")}` : urlUnsplash(p.foto, w));
+  const imgFoto = (src, alt = "Fotografia de um cavalo") =>
+    `<img src="${src}" alt="${esc(alt)}" crossorigin="anonymous" loading="eager" onerror="this.onerror=null;this.removeAttribute('crossorigin');this.src='${RESERVA}';this.style.objectFit='contain';this.style.filter='none'">`;
+
+  const params = new URLSearchParams(location.search);
+  const ID = (params.get("c") || "").replace(/[^a-z0-9]/g, "");
+  const FINAL = params.has("final");
+
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const ler = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+
+  let chave = (params.get("k") || "").replace(/[^a-z0-9]/g, "") || (ID ? ler("postal-chave-" + ID) : "") || "";
+  if (ID && params.get("k")) guardar("postal-chave-" + ID, chave);
+
+  const base = location.origin + location.pathname;
+  const linkAssinar = (id) => `${base}?c=${id}`;
+  const linkFinal = (id) => `${base}?c=${id}&final`;
+  const linkGestao = (id, k) => `${base}?c=${id}&k=${k}`;
+
+  async function api(caminho, opcoes = {}) {
+    const headers = { "content-type": "application/json" };
+    if (chave) headers["x-chave"] = chave;
+    const r = await fetch("/api" + caminho, { ...opcoes, headers: { ...headers, ...(opcoes.headers || {}) } });
+    const dados = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(dados.erro || "Não foi possível comunicar com o servidor.");
+    return dados;
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("ver");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("ver"), 2600);
+  }
+
+  async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); }
+    catch {
+      const ta = document.createElement("textarea");
+      ta.value = texto; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+    toast("Link copiado ✓");
+  }
+
+  function hash(id) { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); }
+  const rotacao = (id) => ((hash(id) % 41) - 20) / 10;
+  const rotFita = (id) => ((hash(id + "f") % 9) - 4);
+
+  const slug = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "postal";
+
+  // ---------------- ilustração em "aguarela" ----------------
+  // A foto é desenhada num canvas com bordas irregulares e esbatidas, como uma pintura
+  // em papel. O resultado é uma imagem (data URL), por isso também sai na imagem descarregada.
+  const PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+  const pinturas = new Map();
+  const pendentes = new Set();
+
+  function aleatorio(semente) {
+    let t = semente >>> 0;
+    return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  function carregarImg(src) {
+    return new Promise((ok, falha) => {
+      const i = new Image();
+      if (/^https?:/.test(src)) i.crossOrigin = "anonymous";
+      i.onload = () => ok(i); i.onerror = falha; i.src = src;
+    });
+  }
+
+  function aguarela(src) {
+    if (pinturas.has(src)) return pinturas.get(src);
+    const tarefa = (async () => {
+      let img;
+      try { img = await carregarImg(src); } catch { img = await carregarImg(RESERVA); }
+      const W = 900, H = 1000;
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d");
+      const k = Math.max(W / img.width, H / img.height);
+      const w = img.width * k, h = img.height * k;
+      x.drawImage(img, (W - w) / 2, (H - h) * 0.35, w, h);
+      // tom quente, a puxar para o bege
+      x.globalCompositeOperation = "multiply";
+      x.fillStyle = "rgba(240, 220, 190, .28)"; x.fillRect(0, 0, W, H);
+      x.globalCompositeOperation = "screen";
+      x.fillStyle = "rgba(60, 40, 20, .06)"; x.fillRect(0, 0, W, H);
+
+      // máscara irregular (manchas sobrepostas)
+      const m = document.createElement("canvas"); m.width = W; m.height = H;
+      const mx = m.getContext("2d");
+      const rnd = aleatorio(hash(src));
+      const mancha = (cx, cy, r, a) => {
+        const g = mx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.55, `rgba(0,0,0,${a * 0.85})`); g.addColorStop(1, "rgba(0,0,0,0)");
+        mx.fillStyle = g; mx.beginPath(); mx.arc(cx, cy, r, 0, Math.PI * 2); mx.fill();
+      };
+      mancha(W / 2, H * 0.45, W * 0.42, 1);
+      for (let i = 0; i < 34; i++) {
+        const ang = rnd() * Math.PI * 2, d = 0.35 + rnd() * 0.65;
+        mancha(W / 2 + Math.cos(ang) * W * 0.26 * d, H * 0.45 + Math.sin(ang) * H * 0.28 * d, W * (0.1 + rnd() * 0.16), 0.5 + rnd() * 0.4);
+      }
+      x.globalCompositeOperation = "destination-in";
+      x.drawImage(m, 0, 0);
+
+      // lavagens de tinta por trás
+      x.globalCompositeOperation = "destination-over";
+      for (let i = 0; i < 7; i++) {
+        const cx = W * (0.2 + rnd() * 0.6), cy = H * (0.2 + rnd() * 0.6), r = W * (0.18 + rnd() * 0.2);
+        const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+        const cor = ["198,165,122", "168,119,74", "228,211,183"][i % 3];
+        g.addColorStop(0, `rgba(${cor},.16)`); g.addColorStop(1, `rgba(${cor},0)`);
+        x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+      }
+      try { return c.toDataURL("image/webp", 0.9).startsWith("data:image/webp") ? c.toDataURL("image/webp", 0.9) : c.toDataURL("image/png"); }
+      catch { return null; } // imagem sem CORS: fica a foto com máscara CSS
+    })();
+    pinturas.set(src, tarefa);
+    return tarefa;
+  }
+
+  const imgPintura = (src) => `<img class="pintura" src="${PIXEL}" data-pintar="${esc(src)}" alt="Ilustração de um cavalo">`;
+
+  function pintar(raiz = document) {
+    $$("img[data-pintar]", raiz).forEach((el) => {
+      const src = el.dataset.pintar;
+      el.removeAttribute("data-pintar");
+      const t = aguarela(src).then((url) => {
+        if (url) el.src = url;
+        else { el.src = src; el.classList.add("mascara"); }
+      }).catch(() => { el.src = RESERVA; });
+      pendentes.add(t); t.finally(() => pendentes.delete(t));
+    });
+  }
+
+  // SVG como <img> (assim também aparece na imagem descarregada)
+  const svgImg = (svg, cls = "", estilo = "") => `<img class="${cls}" style="${estilo}" alt="" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
+
+  // flores silvestres por baixo do cavalo
+  function flores(semente = 7) {
+    const rnd = aleatorio(semente);
+    let folhas = "", hastes = "", fl = "";
+    for (let i = 0; i < 26; i++) {
+      const xx = 22 + rnd() * 256, yy = 80 + rnd() * 30, rot = -70 + rnd() * 140, c = ["#9C8B62", "#8A7650", "#B3A47C", "#7E6A45"][i % 4];
+      folhas += `<ellipse cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" rx="${(10 + rnd() * 9).toFixed(1)}" ry="${(3 + rnd() * 2).toFixed(1)}" fill="${c}" opacity="${(0.6 + rnd() * 0.35).toFixed(2)}" transform="rotate(${rot.toFixed(0)} ${xx.toFixed(1)} ${yy.toFixed(1)})"/>`;
+    }
+    for (let i = 0; i < 16; i++) {
+      const xx = 15 + rnd() * 270, topo = 30 + rnd() * 40, curva = -12 + rnd() * 24;
+      hastes += `<path d="M${xx.toFixed(1)} 112 Q${(xx + curva).toFixed(1)} ${((112 + topo) / 2).toFixed(1)} ${(xx + curva * 1.4).toFixed(1)} ${topo.toFixed(1)}" stroke="#8A7650" stroke-width="1.1" fill="none" opacity=".7"/>
+                 <circle cx="${(xx + curva * 1.4).toFixed(1)}" cy="${topo.toFixed(1)}" r="${(1.6 + rnd() * 1.6).toFixed(1)}" fill="${["#C98B6B", "#D9A441", "#E8D3B0"][i % 3]}"/>`;
+    }
+    const margarida = (cx, cy, r) => {
+      let p = "";
+      for (let k = 0; k < 10; k++) p += `<ellipse cx="${cx}" cy="${(cy - r * 0.62).toFixed(1)}" rx="${(r * 0.26).toFixed(1)}" ry="${(r * 0.55).toFixed(1)}" fill="#FFFBF3" stroke="#E2D2B6" stroke-width=".6" transform="rotate(${k * 36} ${cx} ${cy})"/>`;
+      return p + `<circle cx="${cx}" cy="${cy}" r="${(r * 0.3).toFixed(1)}" fill="#D19A3E"/>`;
+    };
+    const rosa = (cx, cy, r, c1, c2) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c1}"/><circle cx="${cx - r * 0.15}" cy="${cy - r * 0.1}" r="${r * 0.62}" fill="${c2}" opacity=".8"/><path d="M${cx - r * 0.4} ${cy} q${r * 0.4} ${-r * 0.5} ${r * 0.8} 0" stroke="${c1}" stroke-width="1" fill="none" opacity=".7"/>`;
+    const pos = [[34, 86, 11], [92, 92, 13], [150, 80, 15], [208, 92, 12], [262, 84, 11], [122, 100, 9], [180, 102, 9]];
+    pos.forEach(([cx, cy, r], i) => {
+      fl += i % 3 === 1 ? rosa(cx, cy, r * 0.8, "#C98B6B", "#E2B394") : i % 3 === 2 ? rosa(cx, cy, r * 0.75, "#D8B98E", "#F0DFC3") : margarida(cx, cy, r);
+    });
+    return svgImg(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 300 115">${hastes}${folhas}${fl}</svg>`, "flores");
+  }
+
+  // coraçõezinhos e brilhos dourados à volta
+  function brilhos() {
+    const coracao = (x, y, s, o) => svgImg(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="44" viewBox="0 0 24 22"><path fill="#B8925F" d="M12 21s-8.5-5.3-10.6-10.1C-.2 7.2 2 3 6 3c2.4 0 4.1 1.3 6 3.6C13.9 4.3 15.6 3 18 3c4 0 6.2 4.2 4.6 7.9C20.5 15.7 12 21 12 21z"/></svg>`, "", `left:${x}%;top:${y}%;width:${s}px;opacity:${o}`);
+    const estrela = (x, y, s, o) => svgImg(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"><path fill="#B8925F" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>`, "", `left:${x}%;top:${y}%;width:${s}px;opacity:${o}`);
+    return `<div class="brilhos" aria-hidden="true">
+      ${coracao(8, 30, 14, .8)}${coracao(86, 36, 12, .7)}${coracao(14, 58, 10, .6)}${coracao(80, 64, 15, .75)}${coracao(91, 18, 9, .55)}
+      ${estrela(5, 12, 12, .7)}${estrela(93, 50, 10, .6)}${estrela(20, 44, 8, .5)}${estrela(74, 26, 9, .55)}${estrela(10, 76, 9, .5)}
+    </div>`;
+  }
+
+  // ---------------- confetes ----------------
+  function confetes() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const c = $("#confetes"), ctx = c.getContext("2d");
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cores = ["#C6A57A", "#A8774A", "#7A4E2D", "#E4D3B7", "#D8B67A", "#F4EBDD", "#B8925F"];
+    const pecas = Array.from({ length: 150 }, () => ({
+      x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.7,
+      w: 5 + Math.random() * 7, h: 8 + Math.random() * 11, r: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.2, vy: 1.5 + Math.random() * 2.4, vx: (Math.random() - 0.5) * 1.1,
+      cor: cores[(Math.random() * cores.length) | 0], redondo: Math.random() < 0.3,
+    }));
+    const inicio = performance.now();
+    (function passo(t) {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      const dt = t - inicio;
+      ctx.globalAlpha = dt > 4200 ? Math.max(0, 1 - (dt - 4200) / 800) : 1;
+      for (const p of pecas) {
+        p.y += p.vy; p.x += p.vx + Math.sin(t / 600 + p.r) * 0.4; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.cor;
+        if (p.redondo) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill(); }
+        else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (dt < 5000) requestAnimationFrame(passo); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    })(inicio);
+  }
+
+  // ---------------- pad de assinatura ----------------
+  function criarPad(canvas, caixa) {
+    const ctx = canvas.getContext("2d");
+    let tracos = [], atual = null, cor = CORES[0].cor;
+    const espessura = 2.8;
+
+    function ajustar() {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(r.width * dpr));
+      canvas.height = Math.max(1, Math.round(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redesenhar();
+    }
+    function tracar(c, t) {
+      const p = t.pts;
+      c.strokeStyle = t.cor; c.fillStyle = t.cor; c.lineWidth = t.esp; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath();
+      if (p.length === 1) { c.arc(p[0].x, p[0].y, t.esp / 2, 0, Math.PI * 2); c.fill(); return; }
+      c.moveTo(p[0].x, p[0].y);
+      for (let i = 1; i < p.length - 1; i++) c.quadraticCurveTo(p[i].x, p[i].y, (p[i].x + p[i + 1].x) / 2, (p[i].y + p[i + 1].y) / 2);
+      const u = p[p.length - 1]; c.lineTo(u.x, u.y); c.stroke();
+    }
+    function redesenhar() {
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore();
+      tracos.forEach((t) => tracar(ctx, t));
+      caixa.classList.toggle("usado", tracos.length > 0);
+    }
+    const pos = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture?.(e.pointerId);
+      atual = { cor, esp: espessura, pts: [pos(e)] };
+      tracos.push(atual); redesenhar();
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!atual) return;
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      for (const ev of evs) atual.pts.push(pos(ev));
+      redesenhar();
+    });
+    const parar = () => { atual = null; };
+    canvas.addEventListener("pointerup", parar);
+    canvas.addEventListener("pointercancel", parar);
+    if ("ResizeObserver" in window) new ResizeObserver(ajustar).observe(canvas); else addEventListener("resize", ajustar);
+    ajustar();
+
+    return {
+      limpar() { tracos = []; redesenhar(); },
+      desfazer() { tracos.pop(); redesenhar(); },
+      vazio: () => tracos.length === 0,
+      setCor(c) { cor = c; },
+      getCor: () => cor,
+      exportar() {
+        if (!tracos.length) return "";
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (const t of tracos) for (const p of t.pts) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
+        const m = 8; x0 -= m; y0 -= m; x1 += m; y1 += m;
+        for (const escala of [2, 1.4, 1]) {
+          const off = document.createElement("canvas");
+          off.width = Math.ceil((x1 - x0) * escala); off.height = Math.ceil((y1 - y0) * escala);
+          const c = off.getContext("2d");
+          c.setTransform(escala, 0, 0, escala, -x0 * escala, -y0 * escala);
+          tracos.forEach((t) => tracar(c, t));
+          const url = off.toDataURL("image/png");
+          if (url.length < 240000) return url;
+        }
+        return "";
+      },
+    };
+  }
+
+  // ---------------- foto: escolher / carregar ----------------
+  async function lerFotoComoJpeg(ficheiro) {
+    const max = 1600;
+    let fonte;
+    try { fonte = await createImageBitmap(ficheiro, { imageOrientation: "from-image" }); }
+    catch {
+      fonte = await new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = URL.createObjectURL(ficheiro); });
+    }
+    const w = fonte.width, h = fonte.height, k = Math.min(1, max / Math.max(w, h));
+    const c = document.createElement("canvas");
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(fonte, 0, 0, c.width, c.height);
+    for (const q of [0.86, 0.75, 0.62]) {
+      const url = c.toDataURL("image/jpeg", q);
+      if (url.length < 3_800_000) return url;
+    }
+    throw new Error("A foto é demasiado grande.");
+  }
+
+  function htmlEscolhaFoto(atual, urlPropria) {
+    return `
+      <div class="fotos" role="group" aria-label="Foto da capa">
+        ${Object.entries(FOTOS).map(([k, f]) => `
+          <button type="button" class="foto-op" data-foto="${k}" aria-pressed="${atual === k}" title="${f.local ? esc(f.autor) : `Foto de ${esc(f.autor)} (Unsplash)`}" ${f.local === ILUSTRACAO ? 'style="background:#FDFAF4"' : ""}>
+            ${imgFoto(urlUnsplash(k, 300))}
+          </button>`).join("")}
+        <button type="button" class="foto-op carregar-foto" data-foto="propria" aria-pressed="${atual === "propria"}" title="Carregar uma foto tua">
+          ${urlPropria ? imgFoto(urlPropria, "A tua foto") : `<div><span>+</span>A tua foto</div>`}
+        </button>
+        <input type="file" accept="image/*" class="escondido" data-ficheiro>
+      </div>`;
+  }
+
+  // devolve um objeto com o estado da escolha; chama aoMudar({foto, fotoDados, preview})
+  function ligarEscolhaFoto(raiz, aoMudar) {
+    const input = $("[data-ficheiro]", raiz);
+    const marcar = (k) => $$(".foto-op", raiz).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.foto === k)));
+    $$(".foto-op", raiz).forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.foto === "propria") return input.click();
+      marcar(b.dataset.foto);
+      aoMudar({ foto: b.dataset.foto, preview: urlUnsplash(b.dataset.foto, 900) });
+    }));
+    input.addEventListener("change", async () => {
+      const f = input.files?.[0];
+      if (!f) return;
+      try {
+        const dados = await lerFotoComoJpeg(f);
+        const tile = $('[data-foto="propria"]', raiz);
+        tile.innerHTML = `<img src="${dados}" alt="A tua foto">`;
+        marcar("propria");
+        aoMudar({ foto: "propria", fotoDados: dados, preview: dados });
+      } catch (e) { toast(e.message || "Não foi possível ler a foto."); }
+      input.value = "";
+    });
+  }
+
+  // ---------------- componentes ----------------
+  function htmlCapa(p, { foto } = {}) {
+    return `
+      <div class="capa">
+        ${brilhos()}
+        <div class="titulo">Parabéns</div>
+        <div class="nome">${esc(p.para)}</div>
+        <div class="ilustracao" data-ilustracao>${htmlIlustracao(foto || urlFoto(p))}</div>
+        ${p.idade ? `<div class="idade">${esc(p.idade)} anos</div>` : ""}
+        ${p.mensagem ? `<p class="italico mensagem">${esc(p.mensagem)}</p>` : ""}
+        ${p.de ? `<div class="de">— ${esc(p.de)}</div>` : ""}
+      </div>`;
+  }
+
+  function htmlNota(a, { organizador = false, nova = false } = {}) {
+    const cor = /^#[0-9A-Fa-f]{6}$/.test(a.cor) ? a.cor : "#2E1B0F";
+    return `
+      <figure class="nota${nova ? " nova" : ""}" style="--r:${rotacao(a.id)}deg;--fita:${rotFita(a.id)}deg" data-id="${esc(a.id)}">
+        ${a.texto ? `<blockquote style="color:${cor}">${esc(a.texto)}</blockquote>` : ""}
+        ${desenhoValido(a.desenho) ? `<img src="${a.desenho}" alt="Assinatura de ${esc(a.nome)}">` : ""}
+        <figcaption>— ${esc(a.nome)}</figcaption>
+        ${organizador ? `<button class="apagar nao-imprimir" title="Apagar assinatura" aria-label="Apagar assinatura de ${esc(a.nome)}" data-apagar="${esc(a.id)}">×</button>` : ""}
+      </figure>`;
+  }
+
+  function htmlNotas(lista, opcoes = {}) {
+    if (!lista.length) return `<div class="vazio">Ainda ninguém assinou. Sê o primeiro!</div>`;
+    return `<div class="notas">${lista.map((a) => htmlNota(a, { ...opcoes, nova: a.id === opcoes.novaId })).join("")}</div>`;
+  }
+
+  function erroTotal(msg) {
+    app.innerHTML = `
+      <div class="papel moldura centro estreita">
+        <div class="script" style="font-size:3.4rem">Ups…</div>
+        <p class="italico">${esc(msg)}</p>
+        <div class="acoes centro"><a class="btn" href="${base}">Criar um postal novo</a></div>
+      </div>`;
+  }
+
+  // ================= VISTA: CRIAR =================
+  function vistaCriar() {
+    document.title = "Criar postal de parabéns";
+    const escolha = { foto: "p0" };
+
+    app.innerHTML = `
+      <div class="estreita">
+        <div class="papel moldura">
+          <div class="titulo-seccao">
+            <span class="script">Um postal especial</span>
+            <div class="pre">para quem faz anos</div>
+          </div>
+          <p class="italico centro" style="max-width:520px;margin:14px auto 0">Cria o postal, partilha o link para os amigos assinarem e, no fim, envia-o ao aniversariante.</p>
+
+          <form id="form-criar" style="margin-top:22px">
+            <div class="linha-2">
+              <div>
+                <label for="para">Nome do aniversariante</label>
+                <input type="text" id="para" maxlength="60" required placeholder="Ex.: Leonor" autocomplete="off">
+              </div>
+              <div>
+                <label for="idade">Idade <small>(opcional)</small></label>
+                <input type="number" id="idade" min="1" max="130" placeholder="30">
+              </div>
+            </div>
+
+            <label>Imagem da capa <small>— a ilustração, uma foto de cavalo ou uma foto tua</small></label>
+            <div id="escolha-foto">${htmlEscolhaFoto("p0")}</div>
+
+            <label for="mensagem">Mensagem principal <small>(opcional)</small></label>
+            <textarea id="mensagem" maxlength="600" placeholder="Que este novo ano seja cheio de galopes felizes, aventuras e pessoas boas à tua volta."></textarea>
+            <label for="de">Assinado por <small>(opcional)</small></label>
+            <input type="text" id="de" maxlength="80" placeholder="Ex.: Os teus amigos">
+            <div class="acoes centro"><button class="btn grande" type="submit">Criar postal</button></div>
+          </form>
+        </div>
+
+        <div class="papel moldura" style="margin-top:26px">
+          <div class="pre centro" style="margin-bottom:18px">Pré-visualização</div>
+          <div id="previa"></div>
+        </div>
+        <p class="creditos">O postal fica guardado neste site e só quem tiver o link o consegue ver. Fotos: Unsplash.</p>
+      </div>`;
+
+    const previa = () => {
+      $("#previa").innerHTML = htmlCapa({
+        para: $("#para").value.trim() || "Leonor",
+        idade: $("#idade").value.replace(/\D/g, ""),
+        mensagem: $("#mensagem").value.trim(),
+        de: $("#de").value.trim(),
+      }, { foto: escolha.preview || urlUnsplash("p0") });
+      pintar($("#previa"));
+    };
+    ["#para", "#idade", "#mensagem", "#de"].forEach((s) => $(s).addEventListener("input", previa));
+    ligarEscolhaFoto($("#escolha-foto"), (e) => { Object.assign(escolha, { fotoDados: undefined }, e); previa(); });
+    previa();
+
+    $("#form-criar").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("#form-criar button[type=submit]");
+      btn.disabled = true; btn.textContent = "A criar…";
+      try {
+        const r = await api("/postais", {
+          method: "POST",
+          body: JSON.stringify({
+            para: $("#para").value, idade: $("#idade").value, mensagem: $("#mensagem").value, de: $("#de").value,
+            foto: escolha.foto, fotoDados: escolha.foto === "propria" ? escolha.fotoDados : undefined,
+          }),
+        });
+        chave = r.chave;
+        guardar("postal-chave-" + r.id, r.chave);
+        history.replaceState(null, "", linkGestao(r.id, r.chave));
+        location.reload();
+      } catch (err) {
+        toast(err.message);
+        btn.disabled = false; btn.textContent = "Criar postal";
+      }
+    });
+  }
+
+  // ================= VISTA: ASSINAR (+ painel do organizador) =================
+  async function vistaAssinar() {
+    let postal;
+    try { postal = await api(`/postais/${ID}`); } catch (e) { return erroTotal(e.message); }
+    document.title = `Assina o postal de ${postal.para}`;
+    const org = postal.organizador;
+    let novaId = null;
+
+    app.innerHTML = `
+      <div class="estreita">
+        <div class="papel moldura" id="capa">${htmlCapa(postal)}</div>
+        ${org ? htmlPainel(postal) : ""}
+        <div class="papel" id="bloco-assinar"></div>
+        <div class="papel">
+          <div class="titulo-seccao">
+            <span class="script">Quem já assinou</span>
+            <div class="pre" id="contagem"></div>
+          </div>
+          <div id="mural"></div>
+        </div>
+        <p class="creditos">Feito com carinho · <a href="${base}">criar outro postal</a></p>
+      </div>`;
+    pintar(app);
+
+    function desenharMural() {
+      const n = postal.assinaturas.length;
+      $("#contagem").textContent = n === 1 ? "1 assinatura" : `${n} assinaturas`;
+      $("#mural").innerHTML = htmlNotas(postal.assinaturas, { organizador: org, novaId });
+      const est = $("#estado-texto");
+      if (est) est.textContent = postal.fechado ? "Assinaturas fechadas" : `Aberto a assinaturas · ${n} até agora`;
+    }
+
+    function desenharBlocoAssinar() {
+      const bloco = $("#bloco-assinar");
+      const jaAssinou = ler("postal-assinei-" + ID);
+      if (postal.fechado) {
+        bloco.innerHTML = `<div class="centro"><span class="script" style="font-size:2.6rem">Obrigado a todos</span><p class="italico">O organizador já fechou as assinaturas deste postal.</p></div>`;
+        return;
+      }
+      bloco.innerHTML = `
+        <div class="titulo-seccao">
+          <span class="script">Deixa a tua mensagem</span>
+          <div class="pre">e assina com o dedo ou o rato</div>
+        </div>
+        ${jaAssinou ? `<p class="suave centro" style="margin:10px 0 0">Já assinaste como <strong>${esc(jaAssinou)}</strong>. Podes assinar outra vez em nome de outra pessoa.</p>` : ""}
+        <form id="form-assinar">
+          <label for="nome">O teu nome</label>
+          <input type="text" id="nome" maxlength="60" required placeholder="Ex.: João" autocomplete="name">
+          <label for="texto">Mensagem <small>(opcional)</small></label>
+          <textarea id="texto" class="carta" maxlength="300" placeholder="Muitos parabéns!"></textarea>
+          <div class="contador"><span id="cont-texto">0</span>/300</div>
+          <label>A tua assinatura</label>
+          <div class="pad-caixa" id="pad-caixa">
+            <canvas class="pad" id="pad" aria-label="Área para desenhar a assinatura"></canvas>
+            <span class="x">✕</span>
+            <span class="dica">assina aqui</span>
+          </div>
+          <div class="pad-ferramentas">
+            <div class="cores" role="group" aria-label="Cor da caneta">
+              ${CORES.map((c, i) => `<button type="button" class="cor" style="background:${c.cor}" title="${c.nome}" aria-label="${c.nome}" aria-pressed="${i === 0}" data-cor="${c.cor}"></button>`).join("")}
+            </div>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn sec peq" id="desfazer">Desfazer</button>
+              <button type="button" class="btn sec peq" id="limpar">Limpar</button>
+            </div>
+          </div>
+          <div class="acoes centro"><button class="btn grande" type="submit">Assinar o postal</button></div>
+        </form>`;
+
+      const pad = criarPad($("#pad"), $("#pad-caixa"));
+      $$(".cor", bloco).forEach((b) => b.addEventListener("click", () => {
+        $$(".cor", bloco).forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        pad.setCor(b.dataset.cor);
+      }));
+      $("#desfazer").addEventListener("click", () => pad.desfazer());
+      $("#limpar").addEventListener("click", () => pad.limpar());
+      $("#texto").addEventListener("input", (e) => { $("#cont-texto").textContent = e.target.value.length; });
+
+      $("#form-assinar").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nome = $("#nome").value.trim();
+        const texto = $("#texto").value.trim();
+        if (!nome) return toast("Escreve o teu nome.");
+        if (pad.vazio() && !texto) return toast("Desenha a tua assinatura ou escreve uma mensagem.");
+        const btn = $("#form-assinar button[type=submit]");
+        btn.disabled = true; btn.textContent = "A assinar…";
+        try {
+          const nova = await api(`/postais/${ID}/assinaturas`, {
+            method: "POST",
+            body: JSON.stringify({ nome, texto, desenho: pad.exportar(), cor: pad.getCor() }),
+          });
+          guardar("postal-assinei-" + ID, nome);
+          postal.assinaturas.push(nova);
+          novaId = nova.id;
+          desenharMural();
+          desenharBlocoAssinar();
+          $("#bloco-assinar").insertAdjacentHTML("afterbegin", `<div class="aviso centro" style="margin-bottom:18px">Obrigado, <strong>${esc(nome)}</strong>! A tua mensagem já está no postal. ✓</div>`);
+          $(`.nota[data-id="${CSS.escape(nova.id)}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+          confetes();
+        } catch (err) {
+          toast(err.message);
+          btn.disabled = false; btn.textContent = "Assinar o postal";
+        }
+      });
+    }
+
+    $("#mural").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-apagar]");
+      if (!b) return;
+      const a = postal.assinaturas.find((x) => x.id === b.dataset.apagar);
+      if (!a || !confirm(`Apagar a assinatura de ${a.nome}?`)) return;
+      try {
+        await api(`/postais/${ID}/assinaturas/${a.id}`, { method: "DELETE" });
+        postal.assinaturas = postal.assinaturas.filter((x) => x.id !== a.id);
+        desenharMural(); toast("Assinatura apagada");
+      } catch (err) { toast(err.message); }
+    });
+
+    if (org) ligarPainel(postal, () => { desenharBlocoAssinar(); desenharMural(); });
+    desenharBlocoAssinar();
+    desenharMural();
+
+    setInterval(async () => {
+      if (document.hidden) return;
+      try {
+        const novo = await api(`/postais/${ID}`);
+        if (novo.assinaturas.length !== postal.assinaturas.length || novo.fechado !== postal.fechado) {
+          const mudouEstado = novo.fechado !== postal.fechado;
+          postal = { ...postal, ...novo };
+          desenharMural();
+          if (mudouEstado) desenharBlocoAssinar();
+        }
+      } catch {}
+    }, 30000);
+  }
+
+  // ---------------- painel do organizador ----------------
+  function htmlPainel(p) {
+    return `
+      <div class="papel" id="painel">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+          <h2>Painel do organizador</h2>
+          <span class="estado${p.fechado ? " fechado" : ""}" id="estado"><span class="ponto"></span><span id="estado-texto"></span></span>
+        </div>
+
+        <div class="grupo">
+          <h3>1 · Convida pessoas a assinar</h3>
+          <p class="suave" style="margin:4px 0 0">Partilha este link com amigos e família.</p>
+          <div class="link-caixa"><input type="text" readonly value="${esc(linkAssinar(ID))}" aria-label="Link para assinar"><button class="btn sec peq" data-copiar="${esc(linkAssinar(ID))}">Copiar</button></div>
+          <div class="acoes" style="margin-top:10px">
+            <a class="btn peq" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Vamos assinar o postal de parabéns para ${p.para}! 🐴 ${linkAssinar(ID)}`)}">Enviar por WhatsApp</a>
+            ${navigator.share ? `<button class="btn sec peq" id="partilhar-assinar">Partilhar…</button>` : ""}
+          </div>
+        </div>
+
+        <div class="grupo">
+          <h3>2 · Foto da capa</h3>
+          <div id="painel-foto" style="margin-top:10px">${htmlEscolhaFoto(p.foto, p.foto === "propria" ? urlFoto(p) : "")}</div>
+        </div>
+
+        <div class="grupo">
+          <h3>3 · Envia ao aniversariante</h3>
+          <p class="suave" style="margin:4px 0 0">Quando todos tiverem assinado, fecha as assinaturas e envia o postal final.</p>
+          <div class="acoes" style="margin-top:10px">
+            <button class="btn sec peq" id="alternar-fecho">${p.fechado ? "Reabrir assinaturas" : "Fechar assinaturas"}</button>
+            <a class="btn sec peq" href="${esc(linkFinal(ID))}" target="_blank" rel="noopener">Pré-visualizar postal final</a>
+          </div>
+          <label for="email-dest">Email do aniversariante <small>(opcional)</small></label>
+          <div class="link-caixa"><input type="email" id="email-dest" placeholder="nome@exemplo.pt"><button class="btn peq" id="enviar-email">Enviar por email</button></div>
+          <div class="acoes" style="margin-top:10px">
+            <a class="btn peq" id="whats-final" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a>
+            <button class="btn sec peq" data-copiar="${esc(linkFinal(ID))}">Copiar link do postal</button>
+            ${navigator.share ? `<button class="btn sec peq" id="partilhar-final">Partilhar…</button>` : ""}
+          </div>
+        </div>
+
+        <div class="grupo">
+          <div class="aviso"><strong>Guarda o teu link de organizador.</strong> É o único que permite gerir o postal (apagar assinaturas, fechar, enviar).
+            <div class="link-caixa"><input type="text" readonly value="${esc(linkGestao(ID, chave))}" aria-label="Link de organizador"><button class="btn sec peq" data-copiar="${esc(linkGestao(ID, chave))}">Copiar</button></div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function ligarPainel(postal, aoMudar) {
+    const painel = $("#painel");
+    const textoFinal = () => `Parabéns, ${postal.para}! 🎉 Os teus amigos prepararam-te um postal especial. Abre aqui: ${linkFinal(ID)}`;
+
+    $$("[data-copiar]", painel).forEach((b) => b.addEventListener("click", () => copiar(b.dataset.copiar)));
+    $("#whats-final").href = `https://wa.me/?text=${encodeURIComponent(textoFinal())}`;
+
+    $("#enviar-email").addEventListener("click", () => {
+      const email = $("#email-dest").value.trim();
+      const assunto = `Parabéns, ${postal.para}! 🎂`;
+      const corpo = `Olá ${postal.para}!\n\nOs teus amigos prepararam-te um postal de parabéns com mensagens e assinaturas de todos.\n\nAbre-o aqui: ${linkFinal(ID)}\n\nUm abraço enorme e muitos parabéns!`;
+      location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    });
+
+    const partilhar = (dados) => navigator.share(dados).catch(() => {});
+    $("#partilhar-assinar")?.addEventListener("click", () => partilhar({ title: "Postal de parabéns", text: `Assina o postal de parabéns para ${postal.para}!`, url: linkAssinar(ID) }));
+    $("#partilhar-final")?.addEventListener("click", () => partilhar({ title: `Parabéns, ${postal.para}!`, text: "Os teus amigos prepararam-te um postal especial.", url: linkFinal(ID) }));
+
+    ligarEscolhaFoto($("#painel-foto"), async (e) => {
+      try {
+        const r = await api(`/postais/${ID}`, { method: "PATCH", body: JSON.stringify({ foto: e.foto, fotoDados: e.fotoDados }) });
+        Object.assign(postal, { foto: r.foto, fotoV: r.fotoV });
+        $("#capa [data-ilustracao]").innerHTML = htmlIlustracao(urlFoto(postal));
+        pintar($("#capa"));
+        toast("Foto da capa atualizada ✓");
+      } catch (err) { toast(err.message); }
+    });
+
+    $("#alternar-fecho").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      try {
+        const r = await api(`/postais/${ID}`, { method: "PATCH", body: JSON.stringify({ fechado: !postal.fechado }) });
+        postal.fechado = r.fechado;
+        btn.textContent = postal.fechado ? "Reabrir assinaturas" : "Fechar assinaturas";
+        $("#estado").classList.toggle("fechado", postal.fechado);
+        toast(postal.fechado ? "Assinaturas fechadas" : "Assinaturas reabertas");
+        aoMudar();
+      } catch (err) { toast(err.message); }
+      btn.disabled = false;
+    });
+  }
+
+  // ================= VISTA: POSTAL FINAL =================
+  async function vistaFinal() {
+    let postal;
+    try { postal = await api(`/postais/${ID}`); } catch (e) { return erroTotal(e.message); }
+    document.title = `Parabéns, ${postal.para}!`;
+    const n = postal.assinaturas.length;
+    const inicial = (postal.para.trim()[0] || "P").toUpperCase();
+
+    app.innerHTML = `
+      <section class="cena" id="cena">
+        <div class="envelope" id="envelope">
+          <div class="env-fundo"></div>
+          <div class="carta-env">
+            <div class="script">Parabéns</div>
+            <div class="mini">${urlFoto(postal, 600) === ILUSTRACAO ? `<img src="${ILUSTRACAO}" alt="">` : imgPintura(urlFoto(postal, 600))}</div>
+          </div>
+          <div class="env-frente"><div class="para">Para: ${esc(postal.para)}</div></div>
+          <div class="env-aba"></div>
+          <button class="selo" id="selo" aria-label="Abrir o postal">${esc(inicial)}</button>
+        </div>
+        <p class="dica-abrir">${n ? `${n} ${n === 1 ? "pessoa deixou" : "pessoas deixaram"} uma mensagem para ti.` : "Um postal feito com carinho."} Toca no selo para abrir.</p>
+      </section>
+
+      <section class="folha-wrap escondido" id="folha-wrap">
+        <div class="papel moldura folha" id="folha">
+          <div class="folha-grid">
+            <div>${htmlCapa(postal)}</div>
+            <div class="folha-mensagens">
+              <div class="titulo-seccao">
+                <span class="script">Mensagens</span>
+                <div class="pre">de quem gosta muito de ti</div>
+              </div>
+              ${n ? htmlNotas(postal.assinaturas) : `<div class="vazio">Ainda sem mensagens.</div>`}
+            </div>
+          </div>
+          <div class="folha-rodape">
+            <div class="divisor">❦</div>
+            <div class="script" style="font-size:2.2rem">Com carinho, de todos nós</div>
+            <div class="suave" style="font-size:.85rem;margin-top:4px">${new Date().toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" })}</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="barra escondido nao-imprimir" id="barra">
+        <button class="btn peq" id="descarregar">Descarregar imagem</button>
+        <button class="btn sec peq" id="imprimir">Imprimir / PDF</button>
+        <button class="btn sec peq" id="ver-envelope">Ver envelope</button>
+      </div>`;
+    pintar(app);
+
+    function abrir() {
+      const env = $("#envelope");
+      if (env.classList.contains("aberto")) return;
+      env.classList.add("aberto");
+      const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => $("#cena").classList.add("sair"), reduzido ? 0 : 1750);
+      setTimeout(() => {
+        $("#cena").classList.add("escondido");
+        $("#folha-wrap").classList.remove("escondido");
+        $("#folha-wrap").classList.add("revelar");
+        $("#barra").classList.remove("escondido");
+        scrollTo({ top: 0 });
+        confetes();
+      }, reduzido ? 0 : 2300);
+    }
+    $("#selo").addEventListener("click", abrir);
+    $("#envelope").addEventListener("click", abrir);
+    $("#ver-envelope").addEventListener("click", () => {
+      $("#envelope").classList.remove("aberto");
+      $("#cena").classList.remove("escondido", "sair");
+      $("#folha-wrap").classList.add("escondido");
+      $("#barra").classList.add("escondido");
+    });
+    $("#imprimir").addEventListener("click", () => print());
+    $("#descarregar").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      if (!window.html2canvas) return toast("Ainda a carregar… tenta daqui a um segundo.");
+      btn.disabled = true; btn.textContent = "A preparar…";
+      try {
+        await document.fonts.ready;
+        await Promise.allSettled([...pendentes]);
+        const tela = await html2canvas($("#folha"), { scale: 2, backgroundColor: "#EFE4D2", useCORS: true, logging: false });
+        const blob = await new Promise((r) => tela.toBlob(r, "image/png"));
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `postal-parabens-${slug(postal.para)}.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      } catch (err) {
+        console.error(err);
+        toast("Não foi possível gerar a imagem. Experimenta Imprimir / PDF.");
+      }
+      btn.disabled = false; btn.textContent = "Descarregar imagem";
+    });
+  }
+
+  // ---------------- arranque ----------------
+  if (!ID) vistaCriar();
+  else if (FINAL) vistaFinal();
+  else vistaAssinar();
+})();
+</script>
+</body>
+</html>
